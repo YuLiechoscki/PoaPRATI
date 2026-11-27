@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Explorar eventos | POA PRA TI</title>
+  <meta name="description" content="Pesquise e filtre eventos em Porto Alegre e no Rio Grande do Sul.">
+  <meta name="theme-color" content="#075b50">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="POA PRA TI">
+  <meta property="og:title" content="Explorar eventos">
+  <meta property="og:description" content="Pesquise e filtre eventos em Porto Alegre e no Rio Grande do Sul.">
+  <meta property="og:image" content="assets/images/porto-alegre/orla.webp">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+  
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/filters.js" defer></script>
+  <script src="js/calendar.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular ao conteúdo</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand"><img src="assets/images/logo.png" width="420" height="273" alt="POA PRA TI"></a>
+    <span class="header-place"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Porto Alegre, RS</span>
+    <button class="icon-button menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <nav class="nav" id="primary-nav" aria-label="Menu principal">
+      <a href="index.html">Início</a>
+      <a href="eventos.html" aria-current="page">Explorar</a>
+      <a href="index.html#categorias">Categorias</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="favoritos.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.3-8.8 10.3S3.2 13.6 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg> Favoritos <span class="count" data-count>0</span></a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1"><div class="container">
+  <header class="page-heading"><h1>Explore eventos</h1><p class="muted">Encontre atividades por data, bairro, categoria e orçamento.</p></header>
+  <form id="catalog-form" class="catalog-form" role="search">
+    <div class="catalog-search"><label class="field" for="catalog-search"><span>O que você quer fazer?</span><input id="catalog-search" name="q" type="search" placeholder="Evento, bairro ou atividade"></label><button class="button primary"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg> Buscar</button></div>
+    <details open>
+      <summary>Filtros e ordenação</summary>
+      <div class="filter-grid"><label class="field"><span>Categoria</span><select name="category"><option value="">Todas as categorias</option><option value="Shows">Shows</option><option value="Cultura">Cultura</option><option value="Tecnologia">Tecnologia</option><option value="Esportes">Esportes</option><option value="Cursos e oficinas">Cursos e oficinas</option><option value="Gastronomia">Gastronomia</option><option value="Lazer">Lazer</option><option value="Música">Música</option><option value="Arte">Arte</option><option value="Ciência">Ciência</option><option value="Festivais">Festivais</option></select></label><label class="field"><span>Data</span><select name="date"><option value="">Qualquer data</option><option value="today">Hoje</option><option value="tomorrow">Amanhã</option><option value="weekend">Neste fim de semana</option><option value="dec">Dezembro de 2026</option><option value="jan">Janeiro de 2027</option><option value="custom">Período personalizado</option></select></label><label class="field"><span>Região</span><select name="region"><option value="Porto Alegre">Porto Alegre</option><option value="all">Todas as regiões</option><option value="Região Metropolitana">Região Metropolitana</option><option value="Litoral Norte">Litoral Norte</option><option value="Outras regiões do RS">Outras regiões do RS</option></select></label><label class="field"><span>Bairro</span><select name="neighborhood"><option value="">Todos os bairros</option><option value="Cristal">Cristal</option><option value="Floresta">Floresta</option><option value="Menino Deus">Menino Deus</option><option value="Navegantes">Navegantes</option><option value="Praia de Belas">Praia de Belas</option><option value="Santana">Santana</option></select></label><label class="field"><span>Preço</span><select name="price"><option value="">Todos os valores</option><option value="free">Gratuitos</option><option value="50">Até R$ 50</option><option value="100">Até R$ 100</option><option value="150">Até R$ 150</option><option value="over">Acima de R$ 150</option><option value="unknown">Preço a consultar</option></select></label><label class="field"><span>Ordenar por</span><select name="order"><option value="">Data mais próxima</option><option value="ascending">Menor preço</option><option value="descending">Maior preço</option><option value="az">Ordem alfabética</option></select></label></div>
+      <div id="custom-dates" hidden><label class="field">De<input name="from" type="date" disabled></label><label class="field">Até<input name="to" type="date" disabled></label></div>
+    </details>
+  </form>
+  <div class="result-toolbar"><p id="results-count" role="status">7 eventos encontrados</p><button class="button ghost" id="clear-filters" type="button">Limpar filtros</button></div>
+  <div id="catalog-results" class="event-grid"><article class="card">
+    <div class="card-media"><img src="assets/images/eventos/planetario.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="card-illustration">Imagem ilustrativa</span><span class="badge">Ciência</span><button type="button" class="favorite icon-button" data-action="favorite" data-id="1" aria-label="Salvar 5º Piquenique no Planetário da UFRGS" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.3-8.8 10.3S3.2 13.6 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg></button></div>
+    <div class="card-content">
+      <p class="card-meta date"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg> 6 de dez</p>
+      <h3><a href="evento-1.html">5º Piquenique no Planetário da UFRGS</a></h3>
+      <p class="card-meta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>Planetário da UFRGS · Porto Alegre</span></p>
+      
+    </div>
+    <div class="card-foot"><strong>Gratuito</strong><a href="evento-1.html" aria-label="Ver detalhes de 5º Piquenique no Planetário da UFRGS">Ver detalhes</a></div>
+    
+  </article><article class="card">
+    <div class="card-media"><img src="assets/images/eventos/natal.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="card-illustration">Imagem ilustrativa</span><span class="badge">Cultura</span><button type="button" class="favorite icon-button" data-action="favorite" data-id="2" aria-label="Salvar Porto Alegre Encantada: Encantos de Natal" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.3-8.8 10.3S3.2 13.6 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg></button></div>
+    <div class="card-content">
+      <p class="card-meta date"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg> 3 de dez – 23 de dez</p>
+      <h3><a href="evento-2.html">Porto Alegre Encantada: Encantos de Natal</a></h3>
+      <p class="card-meta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>Parque Harmonia · Porto Alegre</span></p>
+      
+    </div>
+    <div class="card-foot"><strong>Gratuito</strong><a href="evento-2.html" aria-label="Ver detalhes de Porto Alegre Encantada: Encantos de Natal">Ver detalhes</a></div>
+    
+  </article><article class="card">
+    <div class="card-media"><img src="assets/images/eventos/tecnologia.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="card-illustration">Imagem ilustrativa</span><span class="badge">Tecnologia</span><button type="button" class="favorite icon-button" data-action="favorite" data-id="3" aria-label="Salvar TDC Experience Porto Alegre 2026" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.3-8.8 10.3S3.2 13.6 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg></button></div>
+    <div class="card-content">
+      <p class="card-meta date"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg> 9 de dez – 10 de dez</p>
+      <h3><a href="evento-3.html">TDC Experience Porto Alegre 2026</a></h3>
+      <p class="card-meta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>Centro de Eventos BarraShoppingSul · Porto Alegre</span></p>
+      
+    </div>
+    <div class="card-foot"><strong>Consulte o valor</strong><a href="evento-3.html" aria-label="Ver detalhes de TDC Experience Porto Alegre 2026">Ver detalhes</a></div>
+    
+  </article><article class="card">
+    <div class="card-media"><img src="assets/images/eventos/arte.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="card-illustration">Imagem ilustrativa</span><span class="badge">Arte</span><button type="button" class="favorite icon-button" data-action="favorite" data-id="4" aria-label="Salvar Rochelle Costi: Tudo é rua" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.3-8.8 10.3S3.2 13.6 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg></button></div>
+    <div class="card-content">
+      <p class="card-meta date"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg> 12 de set – 31 de jan</p>
+      <h3><a href="evento-4.html">Rochelle Costi: Tudo é rua</a></h3>
+      <p class="card-meta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>MAC RS · Sede 4º Distrito · Porto Alegre</span></p>
+      
+    </div>
+    <div class="card-foot"><strong>Gratuito</strong><a href="evento-4.html" aria-label="Ver detalhes de Rochelle Costi: Tudo é rua">Ver detalhes</a></div>
+    
+  </article><article class="card">
+    <div class="card-media"><img src="assets/images/eventos/ia.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="card-illustration">Imagem ilustrativa</span><span class="badge">Tecnologia</span><button type="button" class="favorite icon-button" data-action="favorite" data-id="5" aria-label="Salvar AI Day Caldeira 2026" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.3-8.8 10.3S3.2 13.6 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg></button></div>
+    <div class="card-content">
+      <p class="card-meta date"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg> 1 de dez</p>
+      <h3><a href="evento-5.html">AI Day Caldeira 2026</a></h3>
+      <p class="card-meta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>Instituto Caldeira · Porto Alegre</span></p>
+      
+    </div>
+    <div class="card-foot"><strong>Consulte o valor</strong><a href="evento-5.html" aria-label="Ver detalhes de AI Day Caldeira 2026">Ver detalhes</a></div>
+    
+  </article><article class="card">
+    <div class="card-media"><img src="assets/images/eventos/concerto.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="card-illustration">Imagem ilustrativa</span><span class="badge">Música</span><button type="button" class="favorite icon-button" data-action="favorite" data-id="6" aria-label="Salvar Concerto Porto Alegre Encantada" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.3-8.8 10.3S3.2 13.6 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg></button></div>
+    <div class="card-content">
+      <p class="card-meta date"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg> 12 e 20 de dez</p>
+      <h3><a href="evento-6.html">Concerto Porto Alegre Encantada</a></h3>
+      <p class="card-meta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>Parque Harmonia · Porto Alegre</span></p>
+      
+    </div>
+    <div class="card-foot"><strong>Gratuito</strong><a href="evento-6.html" aria-label="Ver detalhes de Concerto Porto Alegre Encantada">Ver detalhes</a></div>
+    
+  </article><article class="card">
+    <div class="card-media"><img src="assets/images/eventos/acorianos.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="card-illustration">Imagem ilustrativa</span><span class="badge">Música</span><button type="button" class="favorite icon-button" data-action="favorite" data-id="7" aria-label="Salvar Concerto Prêmio Açorianos de Música 2026" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.3-8.8 10.3S3.2 13.6 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg></button></div>
+    <div class="card-content">
+      <p class="card-meta date"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg> 29 de dez</p>
+      <h3><a href="evento-7.html">Concerto Prêmio Açorianos de Música 2026</a></h3>
+      <p class="card-meta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>Centro Municipal de Cultura · Porto Alegre</span></p>
+      
+    </div>
+    <div class="card-foot"><strong>Gratuito</strong><a href="evento-7.html" aria-label="Ver detalhes de Concerto Prêmio Açorianos de Música 2026">Ver detalhes</a></div>
+    
+  </article></div>
+  <div class="empty" id="catalog-empty" hidden><p>Nenhum evento encontrado com esses filtros.</p><button class="button outline" id="empty-clear" type="button">Limpar filtros</button></div>
+</div></main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><a href="index.html" class="brand"><img src="assets/images/logo.png" width="420" height="273" alt="POA PRA TI"></a><p>Projeto acadêmico independente para descobrir eventos e experiências no Rio Grande do Sul.</p></div>
+    <nav aria-label="Exploração"><h2>Explore</h2><a href="eventos.html">Todos os eventos</a><a href="eventos.html?price=free">Atividades gratuitas</a><a href="mapa.html">Mapa de eventos</a></nav>
+    <nav aria-label="Projeto"><h2>POA PRA TI</h2><a href="sobre.html">Sobre o projeto</a><a href="sobre.html#creditos">Fontes e créditos</a><a href="favoritos.html">Seus favoritos</a></nav>
+  </div>
+  <div class="footer-end"><div class="container">© 2026 POA PRA TI · Viva Porto Alegre da melhor forma possivel</div></div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="calendar-dialog" aria-labelledby="calendar-title">
+  <h2 id="calendar-title">Adicionar ao calendário</h2>
+  <form>
+    <label class="field">Escolha a data<select name="session"></select></label>
+    <p class="muted">Importe o arquivo no seu calendário para criar lembretes.</p>
+    <div class="actions"><button class="button primary">Baixar arquivo .ics</button><button type="button" class="button ghost" data-action="close">Fechar</button></div>
+  </form>
+</dialog>
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <h2 id="share-title">Compartilhar evento</h2>
+  <label class="field">Copie o link abaixo<input type="url" readonly></label>
+  <button type="button" class="button primary" data-action="close">Fechar</button>
+</dialog>
+<noscript><p class="container">Ative o JavaScript para usar filtros interativos, favoritos, mapa e calendário. Os eventos e as fontes continuam acessíveis.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Favoritos | POA PRA TI</title>
+  <meta name="description" content="Veja seus eventos salvos e coloque as próximas experiências no calendário.">
+  <meta name="theme-color" content="#075b50">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="POA PRA TI">
+  <meta property="og:title" content="Favoritos">
+  <meta property="og:description" content="Veja seus eventos salvos e coloque as próximas experiências no calendário.">
+  <meta property="og:image" content="assets/images/porto-alegre/orla.webp">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+  
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/filters.js" defer></script>
+  <script src="js/calendar.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular ao conteúdo</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand"><img src="assets/images/logo.png" width="420" height="273" alt="POA PRA TI"></a>
+    <span class="header-place"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Porto Alegre, RS</span>
+    <button class="icon-button menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <nav class="nav" id="primary-nav" aria-label="Menu principal">
+      <a href="index.html">Início</a>
+      <a href="eventos.html">Explorar</a>
+      <a href="index.html#categorias">Categorias</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="favoritos.html" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.3-8.8 10.3S3.2 13.6 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg> Favoritos <span class="count" data-count>0</span></a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1"><div class="container">
+  <header class="page-heading"><h1>Seus favoritos</h1><p class="muted">Volte aos eventos salvos e organize seu calendário.</p></header>
+  <label class="field saved-search">Pesquisar nos favoritos<input id="favorites-search" type="search" placeholder="Nome, bairro ou categoria"></label>
+  <div class="result-toolbar"><p id="favorites-count" role="status">0 eventos salvos</p></div>
+  <div id="favorites-results" class="event-grid"></div>
+  <div id="favorites-empty" class="empty"><p>Suas próximas experiências começam aqui. Salve os eventos que deseja aproveitar.</p><a class="button primary" href="eventos.html">Explorar eventos</a></div>
+</div></main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><a href="index.html" class="brand"><img src="assets/images/logo.png" width="420" height="273" alt="POA PRA TI"></a><p>Projeto acadêmico independente para descobrir eventos e experiências no Rio Grande do Sul.</p></div>
+    <nav aria-label="Exploração"><h2>Explore</h2><a href="eventos.html">Todos os eventos</a><a href="eventos.html?price=free">Atividades gratuitas</a><a href="mapa.html">Mapa de eventos</a></nav>
+    <nav aria-label="Projeto"><h2>POA PRA TI</h2><a href="sobre.html">Sobre o projeto</a><a href="sobre.html#creditos">Fontes e créditos</a><a href="favoritos.html">Seus favoritos</a></nav>
+  </div>
+  <div class="footer-end"><div class="container">© 2026 POA PRA TI · Viva Porto Alegre da melhor forma possivel</div></div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="calendar-dialog" aria-labelledby="calendar-title">
+  <h2 id="calendar-title">Adicionar ao calendário</h2>
+  <form>
+    <label class="field">Escolha a data<select name="session"></select></label>
+    <p class="muted">Importe o arquivo no seu calendário para criar lembretes.</p>
+    <div class="actions"><button class="button primary">Baixar arquivo .ics</button><button type="button" class="button ghost" data-action="close">Fechar</button></div>
+  </form>
+</dialog>
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <h2 id="share-title">Compartilhar evento</h2>
+  <label class="field">Copie o link abaixo<input type="url" readonly></label>
+  <button type="button" class="button primary" data-action="close">Fechar</button>
+</dialog>
+<noscript><p class="container">Ative o JavaScript para usar filtros interativos, favoritos, mapa e calendário. Os eventos e as fontes continuam acessíveis.</p></noscript>
+</body>
+</html>
